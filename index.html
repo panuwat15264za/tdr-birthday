@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday</title>
+    <link rel="icon" href="data:,">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Prompt:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="bgGlow"></div>
+    <div class="grain"></div>
+
+    <!-- Audio -->
+    <audio id="bgm" loop preload="auto" playsinline></audio>
+
+    <!-- Screens -->
+    <main class="screens">
+        <!-- LANDING -->
+        <section class="screen" id="landing" aria-label="landing">
+            <div class="panel landingPanel">
+                <div class="landingTop">
+                    <h1 class="heroTitle" id="landingTitle"></h1>
+                    <div class="heroSub" id="landingSub"></div>
+                </div>
+
+                <!-- Cake Stage -->
+                <div class="cakeStage" id="cakeStage" aria-label="cake stage">
+                    <div class="holdHint" id="holdHint">กดค้างเพื่อจุดเทียน ✨</div>
+
+                    <!-- Progress Ring -->
+                    <div class="holdRing" id="holdRing" aria-hidden="true">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="ringBg" cx="50" cy="50" r="44"></circle>
+                            <circle class="ringFg" cx="50" cy="50" r="44"></circle>
+                        </svg>
+                    </div>
+
+                    <!-- Cake -->
+                    <div class="cake" id="cake" role="img" aria-label="birthday cake with candles">
+                        <div class="cakeTop"></div>
+                        <div class="cakeMid"></div>
+                        <div class="cakeBase"></div>
+
+                        <!-- Candles injected by JS -->
+                        <div class="candles" id="candles"></div>
+                    </div>
+
+                    <!-- <div class="holdMeta">
+                        <span id="candleMeta">0/0</span>
+                    </div> -->
+                </div>
+
+                <div class="holdMeta">
+                    <span id="candleMeta">0/0</span>
+                </div>
+                
+                <button class="btnPrimary hidden" id="toCardBtn" type="button">
+                    เปิดการ์ดอวยพร
+                </button>
+
+            </div>
+        </section>
+
+        <!-- CARD -->
+        <section class="screen hidden" id="card" aria-label="card screen">
+            <div class="panel cardPanel">
+                <div class="cardWrap" id="cardWrap">
+                    <div class="cardFront" id="cardFront" aria-label="closed card">
+                        <div class="cardSeal">💌</div>
+                        <div class="cardFrontText" id="cardFrontText"></div>
+                        <button class="btnPrimary" id="openCardBtn" type="button">เปิดการ์ด</button>
+                    </div>
+
+                    <div class="cardInside hidden" id="cardInside" aria-label="opened card">
+                        <h2 class="h2" id="cardHeading"></h2>
+                        <div class="letterCard">
+                            <p class="letterText" id="cardText"></p>
+                        </div>
+
+                        <div class="actions">
+                            <button class="btnGhost" id="backToLanding" type="button">↩︎ กลับหน้าเค้ก</button>
+                            <button class="btnPrimary" id="replayTyping" type="button">พิมพ์ใหม่อีกครั้ง</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="warp hidden" id="warp" aria-hidden="true">
+        <div class="warpCore"></div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
